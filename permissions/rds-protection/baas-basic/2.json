@@ -1,0 +1,79 @@
+{
+	"Statement": [
+		{
+			"Effect": "Allow",
+			"Sid": "ScopedGrantCreation",
+			"Action": [
+				{
+					"Permission": "kms:CreateGrant",
+					"UseCases": [
+						"Creating scoped KMS grants for encrypted RDS snapshot operations with Rubrik-hosted exocompute."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:kms:*:*:key/*"
+			],
+			"Condition": {
+				"StringLike": {
+					"kms:GranteePrincipal": "arn:*:iam::*:role/rubrik-exo-instance-*"
+				},
+				"ForAllValues:StringEquals": {
+					"kms:GrantOperations": [
+						"Decrypt",
+						"Encrypt",
+						"GenerateDataKey",
+						"GenerateDataKeyWithoutPlaintext",
+						"ReEncryptFrom",
+						"ReEncryptTo",
+						"DescribeKey",
+						"CreateGrant"
+					]
+				}
+			}
+		},
+		{
+			"Effect": "Allow",
+			"Sid": "RDSBaaSGroupReplicationReads",
+			"Action": [
+				{
+					"Permission": "rds:DescribeDBParameters",
+					"UseCases": [
+						"Reading DB instance parameter-group values to replicate the customer's parameter group into the BaaS hosting account."
+					]
+				},
+				{
+					"Permission": "rds:DescribeDBParameterGroups",
+					"UseCases": [
+						"Listing DB instance parameter groups to read the customer's source group for BaaS replication."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:pg:*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Sid": "RDSBaaSGroupReplicationReadsCluster",
+			"Action": [
+				{
+					"Permission": "rds:DescribeDBClusterParameters",
+					"UseCases": [
+						"Reading DB cluster parameter-group values to replicate the customer's cluster parameter group into the BaaS hosting account."
+					]
+				},
+				{
+					"Permission": "rds:DescribeDBClusterParameterGroups",
+					"UseCases": [
+						"Listing DB cluster parameter groups to read the customer's source group for BaaS replication."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:cluster-pg:*"
+			]
+		}
+	],
+	"Version": "2012-10-17"
+}

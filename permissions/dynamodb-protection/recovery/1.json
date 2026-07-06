@@ -1,0 +1,227 @@
+{
+	"Statement": [
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "dynamodb:CreateTable",
+					"UseCases": [
+						"Creating a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:UpdateTable",
+					"UseCases": [
+						"Updating a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:ImportTable",
+					"UseCases": [
+						"Importing data to a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:RestoreTableToPointInTime",
+					"UseCases": [
+						"Restoring a DynamoDB table to a specified point in time."
+					]
+				},
+				{
+					"Permission": "dynamodb:PutItem",
+					"UseCases": [
+						"Adding or replacing an item in a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:BatchWriteItem",
+					"UseCases": [
+						"Writing multiple items in a DynamoDB table batch."
+					]
+				},
+				{
+					"Permission": "dynamodb:UpdateItem",
+					"UseCases": [
+						"Updating an item in a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:DeleteItem",
+					"UseCases": [
+						"Deleting an item from a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:Scan",
+					"UseCases": [
+						"Scanning a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:Query",
+					"UseCases": [
+						"Querying a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:GetItem",
+					"UseCases": [
+						"Getting an item from a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:TagResource",
+					"UseCases": [
+						"Adding tags to a DynamoDB resource."
+					]
+				},
+				{
+					"Permission": "dynamodb:CreateTableReplica",
+					"UseCases": [
+						"Create a replica of a DynamoDB table."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:dynamodb:*:*:table/*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "dynamodb:ListImports",
+					"UseCases": [
+						"Listing ongoing and completed import operations in DynamoDB."
+					]
+				}
+			],
+			"Resource": [
+				"*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "dynamodb:DescribeImport",
+					"UseCases": [
+						"Describing a DynamoDB import process."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:dynamodb:*:*:table/*/import/*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "dynamodb:UpdateTimeToLive",
+					"UseCases": [
+						"Updating Time To Live settings for a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:PutResourcePolicy",
+					"UseCases": [
+						"Setting or updating the resource policy of a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:DeleteResourcePolicy",
+					"UseCases": [
+						"Deleting the resource policy of a DynamoDB table."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:dynamodb:*:*:table/*"
+			],
+			"Condition": {
+				"StringEquals": {
+					"aws:ResourceTag/rk_component": "Cloud Native Protection"
+				}
+			}
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "dynamodb:UntagResource",
+					"UseCases": [
+						"Removing tags from a DynamoDB resource."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:dynamodb:*:*:table/*"
+			],
+			"Condition": {
+				"StringEquals": {
+					"aws:ResourceTag/rk_component": "Cloud Native Protection"
+				},
+				"ForAllValues:StringEquals": {
+					"aws:TagKeys": [
+						"rk_component"
+					]
+				}
+			}
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "logs:DescribeLogGroups",
+					"UseCases": [
+						"Listing and describing existing log groups in CloudWatch Logs."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:logs:*:*:log-group:*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "logs:DescribeLogStreams",
+					"UseCases": [
+						"Listing and describing log streams within a log group in CloudWatch Logs."
+					]
+				},
+				{
+					"Permission": "logs:CreateLogGroup",
+					"UseCases": [
+						"Creating a new log group in CloudWatch Logs."
+					]
+				},
+				{
+					"Permission": "logs:CreateLogStream",
+					"UseCases": [
+						"Creating a new log stream within a log group in CloudWatch Logs."
+					]
+				},
+				{
+					"Permission": "logs:PutLogEvents",
+					"UseCases": [
+						"Publishing log events to a log stream within CloudWatch Logs."
+					]
+				},
+				{
+					"Permission": "logs:PutRetentionPolicy",
+					"UseCases": [
+						"Setting the retention policy for log data in a log group in CloudWatch Logs."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:logs:*:*:log-group:/aws-dynamodb/imports",
+				"arn:*:logs:*:*:log-group:/aws-dynamodb/imports:*"
+			]
+		}
+	],
+	"Version": "2012-10-17"
+}
