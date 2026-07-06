@@ -482,7 +482,7 @@
 				{
 					"Permission": "rds:CreateDBInstance",
 					"UseCases": [
-						"Create database instance for a recovered database cluster."
+						"Create RDS database instance for a recovered database cluster."
 					]
 				},
 				{

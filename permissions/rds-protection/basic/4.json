@@ -407,8 +407,8 @@
 				}
 			],
 			"Resource": [
-				"arn:*:rds:*:*:pg:*",
 				"arn:*:rds:*:*:db:*",
+				"arn:*:rds:*:*:pg:*",
 				"arn:*:rds:*:*:snapshot:rubrik-snapshot-*",
 				"arn:*:rds:*:*:snapshot:awsbackup:job-*",
 				"arn:*:rds:*:*:cluster:*",
@@ -502,13 +502,13 @@
 					]
 				},
 				{
-					"Permission": "rds:CreateDBSubnetGroup"
-				},
-				{
 					"Permission": "rds:CreateDBCluster",
 					"UseCases": [
 						"Create RDS database cluster for archived snapshot recovery"
 					]
+				},
+				{
+					"Permission": "rds:CreateDBSubnetGroup"
 				},
 				{
 					"Permission": "rds:CreateDBParameterGroup",

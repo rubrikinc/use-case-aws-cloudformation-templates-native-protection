@@ -426,8 +426,9 @@
 				}
 			],
 			"Resource": [
-				"arn:*:rds:*:*:pg:*",
+				"arn:*:rds:*:*:og:*",
 				"arn:*:rds:*:*:db:*",
+				"arn:*:rds:*:*:pg:*",
 				"arn:*:rds:*:*:snapshot:rubrik-snapshot-*",
 				"arn:*:rds:*:*:snapshot:awsbackup:job-*",
 				"arn:*:rds:*:*:cluster:*",
@@ -523,13 +524,13 @@
 					]
 				},
 				{
-					"Permission": "rds:CreateDBSubnetGroup"
-				},
-				{
 					"Permission": "rds:CreateDBCluster",
 					"UseCases": [
 						"Create RDS database cluster for archived snapshot recovery"
 					]
+				},
+				{
+					"Permission": "rds:CreateDBSubnetGroup"
 				},
 				{
 					"Permission": "rds:CreateDBParameterGroup",
@@ -550,6 +551,21 @@
 				"arn:*:rds:*:*:cluster-auto-backup:*",
 				"arn:*:rds:*:*:snapshot:*",
 				"arn:*:rds:*:*:cluster-snapshot:*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "rds:CreateTenantDatabase",
+					"UseCases": [
+						"Creating tenant database on a restored Oracle CDB multi-tenant instance."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:db:*",
+				"arn:*:rds:*:*:tenant-database:*"
 			]
 		},
 		{
@@ -615,21 +631,6 @@
 			],
 			"Resource": [
 				"arn:*:rds:*:*:og:rubrik-native-backup-*"
-			]
-		},
-		{
-			"Effect": "Allow",
-			"Action": [
-				{
-					"Permission": "rds:CreateTenantDatabase",
-					"UseCases": [
-						"Creating tenant database on a restored Oracle CDB multi-tenant instance."
-					]
-				}
-			],
-			"Resource": [
-				"arn:*:rds:*:*:db:*",
-				"arn:*:rds:*:*:tenant-database:*"
 			]
 		}
 	],
