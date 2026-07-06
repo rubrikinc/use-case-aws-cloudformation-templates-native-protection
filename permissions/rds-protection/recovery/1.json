@@ -1,0 +1,191 @@
+{
+	"Statement": [
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "rds:RestoreDBInstanceToPointInTime",
+					"UseCases": [
+						"Used for point-in-time recovery of a database instance."
+					]
+				},
+				{
+					"Permission": "rds:RestoreDBInstanceFromDBSnapshot",
+					"UseCases": [
+						"Exporting database instance snapshots during recovery."
+					]
+				},
+				{
+					"Permission": "rds:RestoreDBClusterToPointInTime",
+					"UseCases": [
+						"Used for point-in-time recovery."
+					]
+				},
+				{
+					"Permission": "rds:RestoreDBClusterFromSnapshot",
+					"UseCases": [
+						"Exporting database cluster snapshots during recovery."
+					]
+				},
+				{
+					"Permission": "rds:CreateDBInstance",
+					"UseCases": [
+						"Create RDS database instance for a recovered database cluster."
+					]
+				},
+				{
+					"Permission": "rds:CreateDBCluster",
+					"UseCases": [
+						"Create RDS database cluster for archived snapshot recovery"
+					]
+				},
+				{
+					"Permission": "rds:CreateDBSubnetGroup"
+				},
+				{
+					"Permission": "rds:CreateDBParameterGroup",
+					"UseCases": [
+						"Create a parameter group for a recovered database instance. This is created temporarily during the recovery duration, for adjusting parameters for faster recovery"
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:db:*",
+				"arn:*:rds:*:*:cluster:*",
+				"arn:*:rds:*:*:pg:*",
+				"arn:*:rds:*:*:cluster-pg:*",
+				"arn:*:rds:*:*:og:*",
+				"arn:*:rds:*:*:secgrp:*",
+				"arn:*:rds:*:*:subgrp:*",
+				"arn:*:rds:*:*:auto-backup:*",
+				"arn:*:rds:*:*:cluster-auto-backup:*",
+				"arn:*:rds:*:*:snapshot:*",
+				"arn:*:rds:*:*:cluster-snapshot:*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "rds:DeleteDBCluster",
+					"UseCases": [
+						"Deleting database clusters."
+					]
+				},
+				{
+					"Permission": "rds:DeleteDBInstance",
+					"UseCases": [
+						"Deleting database instances."
+					]
+				},
+				{
+					"Permission": "rds:DeleteDBSubnetGroup",
+					"UseCases": [
+						"Deleting subnet group created during export."
+					]
+				},
+				{
+					"Permission": "rds:DeleteDBParameterGroup",
+					"UseCases": [
+						"Deleting a parameter group created for recovered database instance"
+					]
+				},
+				{
+					"Permission": "rds:ModifyDBParameterGroup",
+					"UseCases": [
+						"Modify parameters of a parameter group for a recovered database instance."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:db:*",
+				"arn:*:rds:*:*:cluster:*",
+				"arn:*:rds:*:*:subgrp:*",
+				"arn:*:rds:*:*:pg:*"
+			],
+			"Condition": {
+				"StringEquals": {
+					"aws:ResourceTag/rk_component": "Cloud Native Protection"
+				}
+			}
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "iam:PassRole",
+					"UseCases": [
+						"Allowing RDS to assume directory service access role for Kerberos authentication."
+					]
+				},
+				{
+					"Permission": "iam:GetRole",
+					"UseCases": [
+						"Retrieving directory service access role information for RDS Kerberos authentication."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:iam::*:role/*"
+			],
+			"Condition": {
+				"StringEquals": {
+					"iam:PassedToService": "rds.amazonaws.com"
+				}
+			}
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "rds:AddTagsToResource",
+					"UseCases": [
+						"Assigning tags to recovery-created RDS resources."
+					]
+				},
+				{
+					"Permission": "rds:RemoveTagsFromResource",
+					"UseCases": [
+						"Removing tags from recovery-created RDS resources."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:db:*",
+				"arn:*:rds:*:*:cluster:*",
+				"arn:*:rds:*:*:pg:*",
+				"arn:*:rds:*:*:cluster-pg:*",
+				"arn:*:rds:*:*:subgrp:*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "rds:DescribeDBParameterGroups",
+					"UseCases": [
+						"Listing database instance parameter groups for export."
+					]
+				},
+				{
+					"Permission": "rds:DescribeDBClusterParameterGroups",
+					"UseCases": [
+						"Listing database cluster parameter groups for export."
+					]
+				},
+				{
+					"Permission": "rds:DescribeDBSubnetGroups",
+					"UseCases": [
+						"Listing DB subnet groups for export."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:pg:*",
+				"arn:*:rds:*:*:cluster-pg:*",
+				"arn:*:rds:*:*:subgrp:*"
+			]
+		}
+	],
+	"Version": "2012-10-17"
+}

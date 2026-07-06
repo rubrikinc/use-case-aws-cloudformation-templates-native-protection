@@ -1,0 +1,37 @@
+{
+	"Statement": [
+		{
+			"Effect": "Allow",
+			"Sid": "ScopedGrantCreation",
+			"Action": [
+				{
+					"Permission": "kms:CreateGrant",
+					"UseCases": [
+						"Creating scoped KMS grants for encrypted RDS snapshot operations with Rubrik-hosted exocompute."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:kms:*:*:key/*"
+			],
+			"Condition": {
+				"StringLike": {
+					"kms:GranteePrincipal": "arn:*:iam::*:role/rubrik-exo-instance-*"
+				},
+				"ForAllValues:StringEquals": {
+					"kms:GrantOperations": [
+						"Decrypt",
+						"Encrypt",
+						"GenerateDataKey",
+						"GenerateDataKeyWithoutPlaintext",
+						"ReEncryptFrom",
+						"ReEncryptTo",
+						"DescribeKey",
+						"CreateGrant"
+					]
+				}
+			}
+		}
+	],
+	"Version": "2012-10-17"
+}

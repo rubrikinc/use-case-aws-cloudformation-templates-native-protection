@@ -1,0 +1,321 @@
+{
+	"Statement": [
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "dynamodb:ListTables",
+					"UseCases": [
+						"Listing all DynamoDB tables."
+					]
+				},
+				{
+					"Permission": "kms:ListAliases",
+					"UseCases": [
+						"Return aliases associated with KMS key."
+					]
+				},
+				{
+					"Permission": "kms:ListKeys",
+					"UseCases": [
+						"List KMS keys in the account."
+					]
+				}
+			],
+			"Resource": [
+				"*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "dynamodb:DescribeTable",
+					"UseCases": [
+						"Describing DynamoDB table properties."
+					]
+				},
+				{
+					"Permission": "dynamodb:ListTagsOfResource",
+					"UseCases": [
+						"Listing tags associated with DynamoDB resource."
+					]
+				},
+				{
+					"Permission": "dynamodb:DescribeContinuousBackups",
+					"UseCases": [
+						"Describing continuous backup settings of a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:ExportTableToPointInTime",
+					"UseCases": [
+						"Exporting DynamoDB table to a point in time."
+					]
+				},
+				{
+					"Permission": "dynamodb:UpdateContinuousBackups",
+					"UseCases": [
+						"Updating continuous backup settings of a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:DescribeTimeToLive",
+					"UseCases": [
+						"Describing Time to Live settings of a DynamoDB table."
+					]
+				},
+				{
+					"Permission": "dynamodb:GetResourcePolicy",
+					"UseCases": [
+						"Retrieving the resource policy of a DynamoDB table."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:dynamodb:*:*:table/*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "dynamodb:DescribeExport",
+					"UseCases": [
+						"Describing a DynamoDB export."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:dynamodb:*:*:table/*/export/*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "kms:Decrypt",
+					"UseCases": [
+						"Decrypting data with AWS KMS."
+					]
+				},
+				{
+					"Permission": "kms:Encrypt",
+					"UseCases": [
+						"Encrypting data with AWS KMS."
+					]
+				},
+				{
+					"Permission": "kms:GenerateDataKey",
+					"UseCases": [
+						"Generate data keys with AWS KMS."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:kms:*:*:key/*"
+			],
+			"Condition": {
+				"StringLike": {
+					"kms:ViaService": [
+						"s3.*.amazonaws.com",
+						"dynamodb.*.amazonaws.com"
+					]
+				}
+			}
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "kms:CreateGrant",
+					"UseCases": [
+						"Gain access to CMK with AWS KMS."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:kms:*:*:key/*"
+			],
+			"Condition": {
+				"StringLike": {
+					"kms:ViaService": [
+						"dynamodb.*.amazonaws.com"
+					]
+				},
+				"Bool": {
+					"kms:GrantIsForAWSResource": "true"
+				}
+			}
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "kms:DescribeKey",
+					"UseCases": [
+						"Describe data key with AWS KMS."
+					]
+				},
+				{
+					"Permission": "kms:GetKeyPolicy",
+					"UseCases": [
+						"Get the key policy for a KMS key."
+					]
+				},
+				{
+					"Permission": "kms:PutKeyPolicy",
+					"UseCases": [
+						"Set the key policy for a KMS key."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:kms:*:*:key/*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "s3:CreateBucket",
+					"UseCases": [
+						"Creating an S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:PutObject",
+					"UseCases": [
+						"Adding an object to an S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:GetObject",
+					"UseCases": [
+						"Retrieving an object from an S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:GetObjectVersion",
+					"UseCases": [
+						"Get version of an S3 object."
+					]
+				},
+				{
+					"Permission": "s3:ListBucket",
+					"UseCases": [
+						"Listing objects in an S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:ListBucketVersions",
+					"UseCases": [
+						"List S3 objects with their versions."
+					]
+				},
+				{
+					"Permission": "s3:DeleteObjectVersion",
+					"UseCases": [
+						"Deleting version of an S3 object."
+					]
+				},
+				{
+					"Permission": "s3:AbortMultipartUpload",
+					"UseCases": [
+						"Aborting a multipart upload process."
+					]
+				},
+				{
+					"Permission": "s3:PutObjectAcl",
+					"UseCases": [
+						"Setting the access control list for an S3 object."
+					]
+				},
+				{
+					"Permission": "s3:PutBucketVersioning",
+					"UseCases": [
+						"Setting versioning configuration on an S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:PutBucketObjectLockConfiguration",
+					"UseCases": [
+						"Setting object lock configuration on an S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:PutBucketPolicy",
+					"UseCases": [
+						"Setting the access policy for an S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:GetBucketPolicy",
+					"UseCases": [
+						"Retrieving the access policy of an S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:DeleteBucketPolicy",
+					"UseCases": [
+						"Deleting the access policy of an S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:PutBucketAcl",
+					"UseCases": [
+						"Setting the access control list for an S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:PutBucketTagging",
+					"UseCases": [
+						"Sets tags to an S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:PutObjectRetention",
+					"UseCases": [
+						"Applying per-object retention locks on backup data files for immutability."
+					]
+				},
+				{
+					"Permission": "s3:GetObjectRetention",
+					"UseCases": [
+						"Reading current retention status of backup data files."
+					]
+				},
+				{
+					"Permission": "s3:GetBucketObjectLockConfiguration",
+					"UseCases": [
+						"Verifying the bucket has Object Lock enabled before applying locks."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:s3:::rk-ddb-*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "s3:GetObject",
+					"UseCases": [
+						"Reading archived DynamoDB backup objects during ImportTable recovery from rubrik* archival buckets."
+					]
+				},
+				{
+					"Permission": "s3:ListBucket",
+					"UseCases": [
+						"Listing archived DynamoDB backup objects during ImportTable recovery from rubrik* archival buckets."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:s3:::rubrik*"
+			]
+		}
+	],
+	"Version": "2012-10-17"
+}

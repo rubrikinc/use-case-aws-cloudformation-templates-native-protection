@@ -1,0 +1,271 @@
+{
+	"Statement": [
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "rds:RestoreDBInstanceToPointInTime",
+					"UseCases": [
+						"Used for point-in-time recovery of a database instance."
+					]
+				},
+				{
+					"Permission": "rds:RestoreDBInstanceFromDBSnapshot",
+					"UseCases": [
+						"Exporting database instance snapshots during recovery."
+					]
+				},
+				{
+					"Permission": "rds:RestoreDBClusterToPointInTime",
+					"UseCases": [
+						"Used for point-in-time recovery."
+					]
+				},
+				{
+					"Permission": "rds:RestoreDBClusterFromSnapshot",
+					"UseCases": [
+						"Exporting database cluster snapshots during recovery."
+					]
+				},
+				{
+					"Permission": "rds:CreateDBInstance",
+					"UseCases": [
+						"Create RDS database instance for a recovered database cluster."
+					]
+				},
+				{
+					"Permission": "rds:CreateDBCluster",
+					"UseCases": [
+						"Create RDS database cluster for archived snapshot recovery"
+					]
+				},
+				{
+					"Permission": "rds:CreateDBSubnetGroup"
+				},
+				{
+					"Permission": "rds:CreateDBParameterGroup",
+					"UseCases": [
+						"Create a parameter group for a recovered database instance. This is created temporarily during the recovery duration, for adjusting parameters for faster recovery"
+					]
+				},
+				{
+					"Permission": "rds:CreateDBClusterParameterGroup",
+					"UseCases": [
+						"Create a cluster parameter group for a recovered Aurora cluster. This is created temporarily during the recovery duration, for rebuilding user-modified cluster parameters."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:db:*",
+				"arn:*:rds:*:*:cluster:*",
+				"arn:*:rds:*:*:pg:*",
+				"arn:*:rds:*:*:cluster-pg:*",
+				"arn:*:rds:*:*:og:*",
+				"arn:*:rds:*:*:secgrp:*",
+				"arn:*:rds:*:*:subgrp:*",
+				"arn:*:rds:*:*:auto-backup:*",
+				"arn:*:rds:*:*:cluster-auto-backup:*",
+				"arn:*:rds:*:*:snapshot:*",
+				"arn:*:rds:*:*:cluster-snapshot:*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "rds:CreateTenantDatabase",
+					"UseCases": [
+						"Creating tenant database on a restored Oracle CDB multi-tenant instance."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:db:*",
+				"arn:*:rds:*:*:tenant-database:*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "rds:DeleteDBCluster",
+					"UseCases": [
+						"Deleting database clusters."
+					]
+				},
+				{
+					"Permission": "rds:DeleteDBInstance",
+					"UseCases": [
+						"Deleting database instances."
+					]
+				},
+				{
+					"Permission": "rds:DeleteDBSubnetGroup",
+					"UseCases": [
+						"Deleting subnet group created during export."
+					]
+				},
+				{
+					"Permission": "rds:DeleteDBParameterGroup",
+					"UseCases": [
+						"Deleting a parameter group created for recovered database instance"
+					]
+				},
+				{
+					"Permission": "rds:ModifyDBParameterGroup",
+					"UseCases": [
+						"Modify parameters of a parameter group for a recovered database instance."
+					]
+				},
+				{
+					"Permission": "rds:ModifyDBClusterParameterGroup",
+					"UseCases": [
+						"Modify parameters of a cluster parameter group for a recovered Aurora cluster."
+					]
+				},
+				{
+					"Permission": "rds:DeleteDBClusterParameterGroup",
+					"UseCases": [
+						"Deleting a cluster parameter group created for a recovered Aurora cluster."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:db:*",
+				"arn:*:rds:*:*:cluster:*",
+				"arn:*:rds:*:*:subgrp:*",
+				"arn:*:rds:*:*:pg:*",
+				"arn:*:rds:*:*:cluster-pg:*"
+			],
+			"Condition": {
+				"StringEquals": {
+					"aws:ResourceTag/rk_component": "Cloud Native Protection"
+				}
+			}
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "iam:PassRole",
+					"UseCases": [
+						"Allowing RDS to assume directory service access role for Kerberos authentication."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:iam::*:role/*"
+			],
+			"Condition": {
+				"StringEquals": {
+					"iam:PassedToService": "rds.amazonaws.com"
+				}
+			}
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "rds:AddTagsToResource",
+					"UseCases": [
+						"Assigning tags to recovery-created RDS resources."
+					]
+				},
+				{
+					"Permission": "rds:RemoveTagsFromResource",
+					"UseCases": [
+						"Removing tags from recovery-created RDS resources."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:db:*",
+				"arn:*:rds:*:*:cluster:*",
+				"arn:*:rds:*:*:pg:*",
+				"arn:*:rds:*:*:cluster-pg:*",
+				"arn:*:rds:*:*:subgrp:*",
+				"arn:*:rds:*:*:tenant-database:*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "rds:DescribeDBSubnetGroups",
+					"UseCases": [
+						"Listing DB subnet groups for export."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:subgrp:*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "s3:PutObject",
+					"UseCases": [
+						"Writing native backup (.bak) files to exocompute account's S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:GetObject",
+					"UseCases": [
+						"Reading native backup (.bak) files from exocompute account's S3 bucket during recovery."
+					]
+				},
+				{
+					"Permission": "s3:ListBucket",
+					"UseCases": [
+						"Listing contents of native backup S3 bucket."
+					]
+				},
+				{
+					"Permission": "s3:GetBucketLocation",
+					"UseCases": [
+						"Verifying native backup S3 bucket is in the same region as RDS instance."
+					]
+				},
+				{
+					"Permission": "s3:ListMultipartUploadParts",
+					"UseCases": [
+						"Managing multipart uploads for large native backup files."
+					]
+				},
+				{
+					"Permission": "s3:AbortMultipartUpload",
+					"UseCases": [
+						"Aborting incomplete multipart uploads for native backup files."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:s3:::rubrik-rds-native-backup-*",
+				"arn:*:s3:::rubrik-rds-native-backup-*/*"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "rds:CreateOptionGroup",
+					"UseCases": [
+						"Creating option group with SQLSERVER_BACKUP_RESTORE for target RDS during BAK-based recovery."
+					]
+				},
+				{
+					"Permission": "rds:ModifyOptionGroup",
+					"UseCases": [
+						"Adding SQLSERVER_BACKUP_RESTORE option to option group for target RDS during BAK-based recovery."
+					]
+				}
+			],
+			"Resource": [
+				"arn:*:rds:*:*:og:rubrik-native-backup-*"
+			]
+		}
+	],
+	"Version": "2012-10-17"
+}
