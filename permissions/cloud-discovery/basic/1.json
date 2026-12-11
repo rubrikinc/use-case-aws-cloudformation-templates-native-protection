@@ -112,7 +112,7 @@
 				{
 					"Permission": "dynamodb:ListTagsOfResource",
 					"UseCases": [
-						"Listing tags associated with DynamoDB resource."
+						"Listing tags associated with a DynamoDB table."
 					]
 				},
 				{

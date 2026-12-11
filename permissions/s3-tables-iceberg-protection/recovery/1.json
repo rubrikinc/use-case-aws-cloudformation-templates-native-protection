@@ -1,0 +1,80 @@
+{
+	"Statement": [
+		{
+			"Sid": "s3TablesIcebergRecoveryPermissions",
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "s3tables:CreateTableBucket",
+					"UseCases": [
+						"Creating destination table buckets during restore."
+					]
+				},
+				{
+					"Permission": "s3tables:CreateTable",
+					"UseCases": [
+						"Creating destination tables during restore."
+					]
+				},
+				{
+					"Permission": "s3tables:PutTableData",
+					"UseCases": [
+						"Data-plane write of restored Iceberg metadata, manifests, and parquet files."
+					]
+				},
+				{
+					"Permission": "s3tables:UpdateTableMetadataLocation",
+					"UseCases": [
+						"Committing a new Iceberg snapshot; required for every restore."
+					]
+				},
+				{
+					"Permission": "s3tables:PutTableBucketEncryption",
+					"UseCases": [
+						"Setting SSE-KMS encryption on a restored table bucket."
+					]
+				},
+				{
+					"Permission": "s3tables:PutTableEncryption",
+					"UseCases": [
+						"Overriding SSE-KMS encryption on a restored table."
+					]
+				},
+				{
+					"Permission": "s3tables:PutTableBucketStorageClass",
+					"UseCases": [
+						"Setting the default storage class on a restored table bucket."
+					]
+				},
+				{
+					"Permission": "s3tables:PutTableStorageClass",
+					"UseCases": [
+						"Overriding storage class on a restored table."
+					]
+				},
+				{
+					"Permission": "s3tables:TagResource",
+					"UseCases": [
+						"Tagging restored table buckets and tables with Rubrik ownership metadata."
+					]
+				},
+				{
+					"Permission": "kms:GenerateDataKey",
+					"UseCases": [
+						"Generating KMS data keys to encrypt restored S3 Tables data files."
+					]
+				},
+				{
+					"Permission": "kms:Encrypt",
+					"UseCases": [
+						"Encrypting restored S3 Tables data files with KMS."
+					]
+				}
+			],
+			"Resource": [
+				"*"
+			]
+		}
+	],
+	"Version": "2012-10-17"
+}

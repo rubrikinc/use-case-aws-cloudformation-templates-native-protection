@@ -1,0 +1,191 @@
+{
+	"Statement": [
+		{
+			"Sid": "glueIcebergReadPermissions",
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "glue:GetDatabase",
+					"UseCases": [
+						"Retrieving metadata for an AWS Glue database."
+					]
+				},
+				{
+					"Permission": "glue:GetDatabases",
+					"UseCases": [
+						"Listing all AWS Glue databases in the catalog."
+					]
+				},
+				{
+					"Permission": "glue:GetTable",
+					"UseCases": [
+						"Retrieving metadata for a Glue table."
+					]
+				},
+				{
+					"Permission": "glue:GetTables",
+					"UseCases": [
+						"Listing all tables in a Glue database."
+					]
+				},
+				{
+					"Permission": "glue:GetPartition",
+					"UseCases": [
+						"Retrieving metadata for a single Iceberg table partition."
+					]
+				},
+				{
+					"Permission": "glue:GetPartitions",
+					"UseCases": [
+						"Retrieving partition metadata for Iceberg tables."
+					]
+				},
+				{
+					"Permission": "glue:BatchGetPartition",
+					"UseCases": [
+						"Retrieving metadata for multiple Iceberg table partitions in one request."
+					]
+				},
+				{
+					"Permission": "s3:GetObject",
+					"UseCases": [
+						"Reading Iceberg table data files from S3."
+					]
+				},
+				{
+					"Permission": "s3:ListBucket",
+					"UseCases": [
+						"Listing objects in S3 buckets containing Iceberg data."
+					]
+				},
+				{
+					"Permission": "s3:GetBucketLocation",
+					"UseCases": [
+						"Retrieving the region of S3 buckets for data location resolution."
+					]
+				},
+				{
+					"Permission": "s3:GetObjectTagging",
+					"UseCases": [
+						"Reading tags on Iceberg data objects to honor tag-based filters."
+					]
+				},
+				{
+					"Permission": "s3:GetBucketTagging",
+					"UseCases": [
+						"Reading bucket-level tags for Iceberg source bucket discovery."
+					]
+				},
+				{
+					"Permission": "s3:ListBucketMultipartUploads",
+					"UseCases": [
+						"Discovering orphaned multipart uploads for cleanup."
+					]
+				},
+				{
+					"Permission": "s3:ListMultipartUploadParts",
+					"UseCases": [
+						"Listing parts of an in-progress multipart upload to support resumption."
+					]
+				},
+				{
+					"Permission": "kms:Decrypt",
+					"UseCases": [
+						"Decrypting KMS-encrypted Iceberg data files."
+					]
+				},
+				{
+					"Permission": "kms:DescribeKey",
+					"UseCases": [
+						"Verifying KMS key existence and configuration before backup."
+					]
+				}
+			],
+			"Resource": [
+				"*"
+			]
+		},
+		{
+			"Sid": "glueIcebergWritePermissions",
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "glue:CreateTable",
+					"UseCases": [
+						"Creating Glue tables when restoring Iceberg tables."
+					]
+				},
+				{
+					"Permission": "glue:UpdateTable",
+					"UseCases": [
+						"Updating Glue table metadata during Iceberg restore."
+					]
+				},
+				{
+					"Permission": "glue:CreatePartition",
+					"UseCases": [
+						"Creating individual partitions during Iceberg restore."
+					]
+				},
+				{
+					"Permission": "glue:BatchCreatePartition",
+					"UseCases": [
+						"Bulk-creating partitions during Iceberg restore for performance."
+					]
+				},
+				{
+					"Permission": "glue:UpdatePartition",
+					"UseCases": [
+						"Updating existing Glue partitions during Iceberg restore."
+					]
+				},
+				{
+					"Permission": "s3:CreateBucket",
+					"UseCases": [
+						"Creating destination S3 buckets when restoring Iceberg data."
+					]
+				},
+				{
+					"Permission": "s3:PutObject",
+					"UseCases": [
+						"Writing restored Iceberg data files to S3."
+					]
+				},
+				{
+					"Permission": "s3:PutBucketTagging",
+					"UseCases": [
+						"Tagging restored S3 buckets for ownership and lifecycle tracking."
+					]
+				},
+				{
+					"Permission": "s3:PutObjectTagging",
+					"UseCases": [
+						"Tagging restored S3 objects with Rubrik metadata."
+					]
+				},
+				{
+					"Permission": "s3:AbortMultipartUpload",
+					"UseCases": [
+						"Aborting incomplete multipart uploads to release storage and reduce cost."
+					]
+				},
+				{
+					"Permission": "kms:GenerateDataKey",
+					"UseCases": [
+						"Generating KMS data keys to encrypt restored Iceberg data files."
+					]
+				},
+				{
+					"Permission": "kms:Encrypt",
+					"UseCases": [
+						"Encrypting Iceberg data files with KMS during restore."
+					]
+				}
+			],
+			"Resource": [
+				"*"
+			]
+		}
+	],
+	"Version": "2012-10-17"
+}
