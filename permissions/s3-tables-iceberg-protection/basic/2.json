@@ -1,0 +1,158 @@
+{
+	"Statement": [
+		{
+			"Sid": "s3TablesIcebergReadPermissions",
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "s3tables:ListTableBuckets",
+					"UseCases": [
+						"Enumerating S3 table buckets for inventory."
+					]
+				},
+				{
+					"Permission": "s3tables:ListNamespaces",
+					"UseCases": [
+						"Enumerating namespaces inside a table bucket."
+					]
+				},
+				{
+					"Permission": "s3tables:ListTables",
+					"UseCases": [
+						"Enumerating tables inside a namespace."
+					]
+				},
+				{
+					"Permission": "s3tables:ListTagsForResource",
+					"UseCases": [
+						"Reading tags on table buckets and tables for tag-based protection filters."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableBucket",
+					"UseCases": [
+						"Retrieving table bucket metadata (region, ARN, creation time)."
+					]
+				},
+				{
+					"Permission": "s3tables:GetNamespace",
+					"UseCases": [
+						"Retrieving namespace metadata."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTable",
+					"UseCases": [
+						"Retrieving table metadata (schema, location, version)."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableMetadataLocation",
+					"UseCases": [
+						"Reading the Iceberg metadata pointer; required for every backup read path."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableData",
+					"UseCases": [
+						"Data-plane read of Iceberg metadata, manifests, and parquet files via the S3 Tables endpoint."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableBucketEncryption",
+					"UseCases": [
+						"Discovering bucket-level SSE-KMS configuration before backup."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableEncryption",
+					"UseCases": [
+						"Discovering table-level SSE-KMS configuration that overrides the bucket default."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableBucketMaintenanceConfiguration",
+					"UseCases": [
+						"Surfacing the auto-compaction configuration on the table bucket for backup diagnostics."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableMaintenanceConfiguration",
+					"UseCases": [
+						"Surfacing per-table maintenance configuration for backup diagnostics."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableMaintenanceJobStatus",
+					"UseCases": [
+						"Detecting active maintenance jobs that could affect snapshot consistency during backup."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableBucketMetricsConfiguration",
+					"UseCases": [
+						"Reading bucket-level CloudWatch metrics configuration for diagnostics."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableBucketReplication",
+					"UseCases": [
+						"Reading bucket-level replication configuration to detect replication targets."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableReplication",
+					"UseCases": [
+						"Reading per-table replication configuration."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableReplicationStatus",
+					"UseCases": [
+						"Reading per-table replication progress to defer backup until replication catches up."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableBucketStorageClass",
+					"UseCases": [
+						"Reading the bucket-default storage class for tier-aware backup planning."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableStorageClass",
+					"UseCases": [
+						"Reading per-table storage class for tier-aware backup planning."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableRecordExpirationConfiguration",
+					"UseCases": [
+						"Reading record-expiration configuration on system tables for diagnostics."
+					]
+				},
+				{
+					"Permission": "s3tables:GetTableRecordExpirationJobStatus",
+					"UseCases": [
+						"Reading record-expiration job status on system tables for diagnostics."
+					]
+				},
+				{
+					"Permission": "kms:Decrypt",
+					"UseCases": [
+						"Decrypting SSE-KMS-protected S3 Tables data during backup."
+					]
+				},
+				{
+					"Permission": "kms:DescribeKey",
+					"UseCases": [
+						"Verifying KMS key existence and configuration before backup."
+					]
+				}
+			],
+			"Resource": [
+				"*"
+			]
+		}
+	],
+	"Version": "2012-10-17"
+}

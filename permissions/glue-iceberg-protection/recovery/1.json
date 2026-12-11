@@ -1,0 +1,86 @@
+{
+	"Statement": [
+		{
+			"Sid": "glueIcebergRecoveryPermissions",
+			"Effect": "Allow",
+			"Action": [
+				{
+					"Permission": "glue:CreateTable",
+					"UseCases": [
+						"Creating Glue tables when restoring Iceberg tables."
+					]
+				},
+				{
+					"Permission": "glue:UpdateTable",
+					"UseCases": [
+						"Updating Glue table metadata during Iceberg restore."
+					]
+				},
+				{
+					"Permission": "glue:CreatePartition",
+					"UseCases": [
+						"Creating individual partitions during Iceberg restore."
+					]
+				},
+				{
+					"Permission": "glue:BatchCreatePartition",
+					"UseCases": [
+						"Bulk-creating partitions during Iceberg restore for performance."
+					]
+				},
+				{
+					"Permission": "glue:UpdatePartition",
+					"UseCases": [
+						"Updating existing Glue partitions during Iceberg restore."
+					]
+				},
+				{
+					"Permission": "s3:CreateBucket",
+					"UseCases": [
+						"Creating destination S3 buckets when restoring Iceberg data."
+					]
+				},
+				{
+					"Permission": "s3:PutObject",
+					"UseCases": [
+						"Writing restored Iceberg data files to S3."
+					]
+				},
+				{
+					"Permission": "s3:PutBucketTagging",
+					"UseCases": [
+						"Tagging restored S3 buckets for ownership and lifecycle tracking."
+					]
+				},
+				{
+					"Permission": "s3:PutObjectTagging",
+					"UseCases": [
+						"Tagging restored S3 objects with Rubrik metadata."
+					]
+				},
+				{
+					"Permission": "s3:AbortMultipartUpload",
+					"UseCases": [
+						"Aborting incomplete multipart uploads to release storage and reduce cost."
+					]
+				},
+				{
+					"Permission": "kms:GenerateDataKey",
+					"UseCases": [
+						"Generating KMS data keys to encrypt restored Iceberg data files."
+					]
+				},
+				{
+					"Permission": "kms:Encrypt",
+					"UseCases": [
+						"Encrypting Iceberg data files with KMS during restore."
+					]
+				}
+			],
+			"Resource": [
+				"*"
+			]
+		}
+	],
+	"Version": "2012-10-17"
+}
